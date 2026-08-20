@@ -1,0 +1,286 @@
+/* ── Sentiment Template — Redesigned ──────────────────────────────── */
+
+.sent-wrapper {}
+
+/* Verdict */
+.sent-verdict {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  margin-bottom: 24px;
+}
+
+.sent-verdict-emoji {
+  font-size: 2.5rem;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f4f1eb;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sent-verdict-emoji:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.sent-verdict-text {}
+
+.sent-verdict-label {
+  font-family: 'Playfair Display', 'Times New Roman', Times, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.sent-verdict-sub {
+  font-size: 0.78rem;
+  color: #9b8e7a;
+  letter-spacing: 0.02em;
+}
+
+/* Stat cards */
+.sent-scorecards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.sent-scorecard {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.sent-scorecard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+.sent-scorecard-icon {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.sent-scorecard-value {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.sent-scorecard-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #6b5f52;
+  margin-bottom: 2px;
+}
+
+.sent-scorecard-count {
+  font-size: 0.7rem;
+  color: #9b8e7a;
+}
+
+/* Track bar */
+.sent-track {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  margin-bottom: 32px;
+}
+
+.sent-track-label {
+  font-family: 'Playfair Display', 'Times New Roman', Times, serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #0f1923;
+  margin-bottom: 16px;
+}
+
+.sent-track-bar {
+  height: 16px;
+  background: #f0ece4;
+  border-radius: 8px;
+  display: flex;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.sent-track-segment {
+  height: 100%;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sent-track-legend {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.sent-track-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: #6b5f52;
+}
+
+.sent-track-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* Articles */
+.sent-articles {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  overflow: hidden;
+}
+
+.sent-articles-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid #f0ece4;
+}
+
+.sent-articles-title {
+  font-family: 'Playfair Display', 'Times New Roman', Times, serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #0f1923;
+  margin: 0;
+}
+
+.sent-articles-count {
+  font-size: 0.75rem;
+  color: #9b8e7a;
+  background: #f4f1eb;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.sent-articles-list {
+  padding: 0 24px 24px;
+}
+
+.sent-article-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid #f0ece4;
+}
+
+.sent-article-item:last-child {
+  border-bottom: none;
+}
+
+.sent-article-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.sent-article-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.sent-article-title {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0f1923;
+  text-decoration: none;
+  line-height: 1.4;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.sent-article-title:hover {
+  text-decoration: underline;
+  text-decoration-color: #e03d3d;
+  text-underline-offset: 3px;
+}
+
+.sent-article-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sent-article-date {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  color: #9b8e7a;
+}
+
+.sent-article-sentiment {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .sent-verdict {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .sent-scorecards {
+    grid-template-columns: 1fr;
+  }
+
+  .sent-track-legend {
+    gap: 12px;
+  }
+
+  .sent-articles-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .sent-article-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+
+
+@media (max-width: 600px) {
+  .sent-scorecards { grid-template-columns: repeat(3, 1fr); }
+  .sent-bar-row { grid-template-columns: 90px 1fr 60px; }
+}
