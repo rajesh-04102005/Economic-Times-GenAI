@@ -35,29 +35,46 @@ def _tokenize_interests(interests: str) -> List[str]:
 
 def _fallback_filter(raw_articles: List[Dict[str, Any]], interests: str) -> List[Dict[str, Any]]:
     tokens = _tokenize_interests(interests)
+
     if not tokens:
         return raw_articles[:12]
 
     ranked: List[tuple[int, Dict[str, Any], str]] = []
+
     for article in raw_articles:
         title = (article.get("title") or "").lower()
         summary = (article.get("summary") or "").lower()
-        haystack = f"{title} {summary}"
+        category = (article.get("category") or "").lower()
+        tags = " ".join(article.get("tags") or []).lower()
+
+        haystack = f"{title} {summary} {category} {tags}"
 
         matches = [token for token in tokens if token in haystack]
-        if not matches:
-            continue
 
-        reason_tokens = ", ".join(matches[:3])
-        reason = f"This story is relevant to your interests around {reason_tokens}."
-        score = len(matches)
+        if matches:
+            reason_tokens = ", ".join(matches[:3])
+            reason = f"This story is relevant to your interests around {reason_tokens}."
+            score = len(matches)
 
-        enriched = dict(article)
-        enriched["match_reason"] = reason
-        ranked.append((score, enriched, reason))
+            enriched = dict(article)
+            enriched["match_reason"] = reason
+            ranked.append((score, enriched, reason))
 
     ranked.sort(key=lambda item: item[0], reverse=True)
-    return [item[1] for item in ranked[:12]]
+
+    if ranked:
+        return [item[1] for item in ranked[:12]]
+
+    fallback = []
+
+    for article in raw_articles[:6]:
+        enriched = dict(article)
+        enriched["match_reason"] = (
+            "A recent Economic Times story selected as a fallback recommendation."
+        )
+        fallback.append(enriched)
+
+    return fallback
 
 # 3. Nodes
 def fetch_node(state: AgentState):
@@ -72,7 +89,7 @@ def filter_node(state: AgentState):
     messages = state.get("messages", [])
     messages.append(f"[Filter Agent] Analyzing articles against user interests: '{state['interests']}'...")
     
-    llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0)
+    llm = ChatGroq(model="openai/gpt-oss-120b", temperature=0)
     structured_llm = llm.with_structured_output(FilterList)
     
     # Build prompt
@@ -81,17 +98,31 @@ def filter_node(state: AgentState):
         for a in state["raw_articles"]
     )
     
-    prompt = f"""You are a senior news editor personalizing a news feed.
-User's explicit interests: {state['interests']}
+    prompt = f"""You are a senior Economic Times news editor personalizing a user's news feed.
 
-Review the following articles. For each one, determine if it aligns with the user's interests.
-If it is highly relevant, assign a 'match_reason' describing why they should read it. Be very brief (1 sentence).
+User's interests:
+{state['interests']}
+
+Review all the articles below.
+
+An article is relevant when its topic is directly or meaningfully connected to the user's interests.
+Use semantic understanding, not just exact keyword matching.
+
+For example:
+- "Brics Summit" can match BRICS meetings, BRICS countries, India-China-Russia cooperation, emerging-market summits, or major BRICS diplomatic developments.
+- "Stock market" can match Sensex, Nifty, NSE, BSE, equities, shares, IPOs, or major market movements.
+- "Artificial Intelligence" can match AI, generative AI, machine learning, LLMs, OpenAI, Google AI, etc.
+
+Only mark an article relevant when there is a meaningful connection.
+For every relevant article, provide a short one-sentence match_reason.
+Use the exact article ID supplied below.
 
 Articles:
 {articles_text}
 """
     try:
         result = structured_llm.invoke(prompt)
+        print("LLM DECISIONS:", result)
         
         # Track valid matches
         decision_map = {d.article_id: d for d in result.decisions if d.is_relevant}
